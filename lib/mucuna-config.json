@@ -1,0 +1,263 @@
+{
+  "ui": {
+    "colors": {
+      "high": "#5C4033",
+      "caution": "#8B5A2B",
+      "low": "#F5E9DA",
+      "textDark": "#111111",
+      "textLight": "#FFFFFF"
+    },
+    "labels": {
+      "high": "High Risk – Avoid use",
+      "caution": "Caution – Monitor closely",
+      "low": "Low Risk – Proceed with standard monitoring",
+      "scope": "Clinician reference only. Not a dosing, equivalence, or prescribing tool."
+    }
+  },
+  "form": [
+    {
+      "id": "age_band",
+      "label": "Patient age",
+      "type": "radio",
+      "options": [
+        { "value": "<50", "label": "<50 years" },
+        { "value": "50–64", "label": "50–64 years" },
+        { "value": "65–74", "label": "65–74 years" },
+        { "value": "≥75", "label": "≥75 years" }
+      ],
+      "helpText": "Age affects orthostatic hypotension and hallucination risk."
+    },
+    {
+      "id": "patient_factors",
+      "label": "Patient factors",
+      "type": "checkbox-group",
+      "options": [
+        { "value": "pregnancy", "label": "Pregnancy or breastfeeding" },
+        { "value": "hepatic_disease", "label": "Hepatic disease" },
+        { "value": "renal_disease", "label": "Renal disease" },
+        { "value": "psychosis_or_dementia_with_hallucinations", "label": "Psychosis or dementia with hallucinations" },
+        { "value": "recent_syncope_or_severe_orthostasis", "label": "Recent syncope or severe orthostatic hypotension" }
+      ],
+      "helpText": "Select all that apply."
+    },
+    {
+      "id": "co_meds",
+      "label": "Co-medications",
+      "type": "checkbox-group",
+      "options": [
+        {
+          "value": "maoi_nonselective",
+          "label": "Non-selective MAOI (Monoamine Oxidase Inhibitor) — e.g., phenelzine, tranylcypromine, isocarboxazid"
+        },
+        {
+          "value": "ssri",
+          "label": "SSRI (Selective Serotonin Reuptake Inhibitor) — e.g., sertraline, fluoxetine, citalopram, escitalopram, paroxetine"
+        },
+        {
+          "value": "snri",
+          "label": "SNRI (Serotonin–Norepinephrine Reuptake Inhibitor) — e.g., venlafaxine, desvenlafaxine, duloxetine, levomilnacipran"
+        },
+        {
+          "value": "antipsychotic",
+          "label": "Antipsychotic (dopamine-blocking) — e.g., haloperidol, risperidone, olanzapine, quetiapine"
+        },
+        { "value": "antihypertensive", "label": "Antihypertensive medication" },
+        { "value": "iron_supplement", "label": "Iron supplement" }
+      ],
+      "helpText": "Select all that apply. If unsure, type the drug name into your EHR or a drug reference."
+    },
+    {
+      "id": "monitoring_duration",
+      "label": "Monitoring duration",
+      "type": "radio",
+      "options": [{ "value": "7", "label": "7 days" }, { "value": "14", "label": "14 days" }],
+      "helpText": "Select monitoring period based on patient risk and clinical judgment."
+    }
+  ],
+  "inputs": {
+    "age_band": null,
+    "pregnancy": false,
+    "hepatic_disease": false,
+    "renal_disease": false,
+    "psychosis_or_dementia_with_hallucinations": false,
+    "recent_syncope_or_severe_orthostasis": false,
+    "nonselective_maoi": false,
+    "ssri_or_snri": false,
+    "antipsychotic": false,
+    "antihypertensive": false,
+    "iron_supplement": false,
+    "monitor_days": 7,
+    "notes": ""
+  },
+  "texts": {
+    "age_explanations": {
+      "<50": "Lower baseline risk of orthostatic hypotension and hallucinations than older adults; monitor per standard plan.",
+      "50–64": "Typical PD age group; risks exist but are generally manageable with routine monitoring.",
+      "65–74": "Increasing sensitivity to dopaminergic adverse effects and orthostatic hypotension; use caution and monitor closely.",
+      "≥75": "Highest susceptibility to orthostatic hypotension, delirium/hallucinations, and polypharmacy interactions; close monitoring or alternative plans may be safer."
+    },
+    "factor_explanations": {
+      "pregnancy": {
+        "severity": "High",
+        "text": "Insufficient safety data for fetal exposure; plant L-DOPA products are variable. Treat as absolute contraindication."
+      },
+      "hepatic_disease": {
+        "severity": "High",
+        "text": "Potentially altered metabolism and increased adverse-effect risk; avoid until liver status is stabilized."
+      },
+      "renal_disease": {
+        "severity": "High",
+        "text": "Greater risk of BP instability and metabolite accumulation; avoid or manage in higher-acuity setting."
+      },
+      "psychosis_or_dementia_with_hallucinations": {
+        "severity": "High",
+        "text": "Dopaminergic stimulation can worsen hallucinations/confusion; uncontrolled psychosis is an absolute contraindication."
+      },
+      "recent_syncope_or_severe_orthostasis": {
+        "severity": "High",
+        "text": "L-DOPA can lower BP; recent syncope or marked orthostasis makes use unsafe at present."
+      },
+      "nonselective_maoi": {
+        "severity": "High",
+        "text": "Absolute contraindication. MAO inhibition raises catecholamines; combining with L-DOPA may precipitate hypertensive crisis."
+      },
+      "ssri_or_snri": {
+        "severity": "Caution",
+        "text": "Serotonergic/dopaminergic effects increase risk of serotonin syndrome; monitor agitation, tremor, sweating, hyperreflexia."
+      },
+      "antipsychotic": {
+        "severity": "Caution",
+        "text": "Dopamine receptor blockade can worsen parkinsonism and blunt benefit; reconsider antipsychotic choice if feasible."
+      },
+      "antihypertensive": {
+        "severity": "Caution",
+        "text": "Additive blood-pressure lowering may worsen orthostatic symptoms; check seated/standing BP and adjust therapy if symptomatic."
+      },
+      "iron_supplement": {
+        "severity": "Caution",
+        "text": "Oral iron can chelate L-DOPA in the gut and reduce absorption; separate administration by at least 2 hours and monitor clinical response."
+      },
+      "elderly": {
+        "severity": "Caution",
+        "text": "Age ≥75: higher susceptibility to hypotension, delirium/hallucinations, and drug interactions."
+      }
+    },
+    "counseling": {
+      "leadins": {
+        "High": "Based on your profile, this combination is unsafe.",
+        "Caution": "There are factors that require extra care.",
+        "Low": "No major red flags were found."
+      },
+      "script": [
+        "Mucuna pruriens products vary widely; effects can differ between batches.",
+        "Possible adverse effects include dizziness, low blood pressure, nausea, and hallucinations.",
+        "Please follow the monitoring plan for the next 7–14 days.",
+        "Stop immediately if you develop severe dizziness or fainting, new or worsening hallucinations or confusion, chest pain, black stools, persistent vomiting, or inability to keep fluids down."
+      ]
+    },
+    "monitoring_plan": {
+      "bp_schedule": "Measure blood pressure seated and after 1–3 minutes standing, morning and evening.",
+      "diary_items": [
+        "Dizziness or lightheadedness",
+        "Fainting or near-syncope",
+        "Nausea or vomiting",
+        "Confusion or hallucinations",
+        "Chest pain or shortness of breath"
+      ],
+      "stop_return_now": [
+        "Syncope or near-syncope; standing SBP <90 mmHg with symptoms",
+        "New or worsening hallucinations or confusion",
+        "Chest pain or shortness of breath",
+        "Persistent vomiting or inability to keep fluids down",
+        "Black or tarry stools"
+      ],
+      "follow_up_by_grade": {
+        "High": "Do not proceed; address contraindication first.",
+        "Caution": "Arrange check-in by day 7 or sooner if symptoms occur.",
+        "Low": "Arrange routine follow-up as per clinic protocol."
+      }
+    }
+  },
+  "interactions": {
+    "nonselective_maoi": {
+      "name": "Non-selective MAOI",
+      "severity": "Absolute",
+      "mechanism": "MAO inhibition raises catecholamines; combining with L-DOPA may precipitate hypertensive crisis.",
+      "monitor": "Do not combine."
+    },
+    "ssri_or_snri": {
+      "name": "SSRI (Selective Serotonin Reuptake Inhibitor) / SNRI (Serotonin-Norepinephrine Reuptake Inhibitor)",
+      "severity": "Caution",
+      "mechanism": "Serotonergic/dopaminergic effects may increase risk of serotonin syndrome.",
+      "monitor": "Monitor for agitation, hyperreflexia, tremor, sweating; consider dose review of serotonergic agents."
+    },
+    "antipsychotic": {
+      "name": "Antipsychotic",
+      "severity": "Caution",
+      "mechanism": "Dopamine receptor blockade can worsen parkinsonism and blunt benefit of L-DOPA.",
+      "monitor": "Monitor motor symptoms; reconsider antipsychotic selection if feasible."
+    },
+    "antihypertensive": {
+      "name": "Antihypertensive",
+      "severity": "Caution",
+      "mechanism": "Additive blood-pressure lowering may worsen orthostatic hypotension.",
+      "monitor": "Check seated/standing BP; adjust antihypertensives if symptomatic."
+    },
+    "iron_supplement": {
+      "name": "Iron supplement",
+      "severity": "Caution",
+      "mechanism": "Oral iron can chelate L-DOPA in the gut and reduce absorption.",
+      "monitor": "Separate administration by at least 2 hours and monitor clinical response."
+    }
+  },
+  "links": [
+    {
+      "section": "Known",
+      "title": "Mucuna pruriens in Parkinson's disease: a double-blind crossover study (2004)",
+      "takeaway": "Acute MP preparation showed faster and longer ON vs LD/CD in a crossover study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15548480/"
+    },
+    {
+      "section": "Known",
+      "title": "Mucuna pruriens in Parkinson disease: single-dose noninferiority vs levodopa/benserazide (2017)",
+      "takeaway": "Single-dose MP met noninferiority efficacy/safety outcomes vs dispersible levodopa/benserazide.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28679598/"
+    },
+    {
+      "section": "Uncertain",
+      "title": "Systematic review of Mucuna pruriens for PD (2025)",
+      "takeaway": "Signals of benefit; limited trials; need longer controlled studies for safety and effectiveness.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40860042/"
+    },
+    {
+      "section": "Risks / Product variability",
+      "title": "Levodopa content in commercial MP products (2018)",
+      "takeaway": "Analytical study found wide variability in L-DOPA content across MP products.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5808387/"
+    },
+    {
+      "section": "Risks / Product variability",
+      "title": "MP supplements often exceed implied L-DOPA content (JAMA Neurol 2022)",
+      "takeaway": "L-DOPA quantity 2–22× greater than implied by labels in some products; major variability concern.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35939305/"
+    },
+    {
+      "section": "Risks / Product variability",
+      "title": "Levodopa in Mucuna pruriens and its degradation (2015)",
+      "takeaway": "Review of MP as a natural L-DOPA source and stability/degradation issues.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4460905/"
+    },
+    {
+      "section": "Context",
+      "title": "WHO Global Report on Traditional & Complementary Medicine (2019)",
+      "takeaway": "High global use of traditional medicine; relevant policy backdrop for low-resource settings.",
+      "url": "https://oialliance.org/wp-content/uploads/2019/06/WHO-GLOBAL-REPORT-ON-TRADITIONAL-AND-COMPLEMENTARY-MEDICINE-2019-2.pdf"
+    }
+  ],
+  "about": {
+    "purpose": "Supports clinicians counseling patients who use Mucuna pruriens in low-resource settings.",
+    "scope": "Not for patients; not a dosing, equivalence, or prescribing tool.",
+    "credits": "Research Day prototype by [Name/Team].",
+    "offline_note": "Designed to work offline after first load."
+  }
+}
